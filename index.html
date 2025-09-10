@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Matrix</title>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #0a0f1d, #0d1429, #1a2a58);
+            color: #ccc;
+            min-height: 100vh;
+            font-family: "Poppins", sans-serif;
+        }
+        nav {
+            backdrop-filter: blur(10px);
+            background: #050e28d9;
+            letter-spacing: 1px;
+        }
+        ul li:hover {
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        input::placeholder {
+            color: #aaa;
+        }
+        input:focus {
+            outline: none;
+            border-color: #7f5af0;
+            box-shadow: 0 0 8px rgba(127, 90, 240, 0.5);
+            transition: all 0.3s ease-in-out;
+        }
+        #icons:hover {
+            border-color: #7f5af0;
+            background-color: rgba(127, 90, 240, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .movie-div {
+            border: 2px solid #bdbdbd30;
+            transition: all 0.2s ease-in-out;
+        }
+        .movie-div:hover {
+            border: 2px solid #bdbdbda3;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.018);
+        }
+        .movie-div img {
+            transition: all 0.2s ease-in-out;
+        }
+        .movie-div:hover img {
+            scale: 1.01;
+        }
+        .movie-title {
+            letter-spacing: 2px;
+        }
+        .detail {
+            color: #d0d0d0;
+        }
+        .detail p {
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body class="lg:overflow-hidden">
+    <nav class="w-full h-[70px] flex items-center justify-between px-6 lg:px-12 relative">
+        <h1 id="logo" class="text-white text-2xl lg:text-3xl font-bold tracking-wide">MATRIX</h1>
+        <ul class="hidden lg:flex items-center justify-center gap-24 text-lg font-semibold">
+            <li>MOVIES</li>
+            <li>SERIES</li>
+            <li>ABOUT</li>
+            <li>SETTINGS</li>
+        </ul>
+
+        <div id="icons"
+            class="w-10 h-10 lg:w-12 lg:h-12 border-2 border-[#555] rounded-full flex items-center justify-center bg-[#0d1429cc] hover:bg-[#1a2a58]">
+            <i class="fa-solid fa-user text-white text-lg lg:text-xl"></i>
+        </div>
+    </nav>
+
+    <div id="content" class="w-full top-0 relative">
+        <img src="https://a.ltrbxd.com/resized/sm/upload/j8/ma/xb/4d/f1-1200-1200-675-675-crop-000000.jpg?v=4d478b1250"
+            class="w-full opacity-10 absolute h-full object-cover transition-transform" alt="background">
+
+        <div class="topics text-white w-full lg:h-[100vh] flex flex-col lg:flex-row justify-center px-4 lg:px-0 space-y-6 lg:space-y-0 pb-8 lg:pb-0">
+            <div id="left" class="w-full lg:w-1/2 flex flex-col lg:pl-9 space-y-6 text-center lg:text-left z-50 lg:py-28 pt-20 ">
+                <h1 class="lg:text-8xl text-3xl font-bold mb-4">Discover Your Favorite Movie</h1>
+                <p class="text-sm lg:text-base font-light">
+                    Immerse yourself in a world of cinematic excellence where every frame tells a story.
+                    From blockbuster hits to hidden indie gems, our curated collection features the most
+                    compelling narratives, stunning visuals, and unforgettable performances. Whether you're
+                    seeking heart-pounding action, mind-bending thrillers, or soul-stirring dramas,
+                    Matrix brings you closer to the stories that matter.
+                </p>
+                <div class="flex flex-col lg:flex-row items-center lg:items-start gap-4">
+                    <input type="text" placeholder="Search Movies..." id="movieName"
+                        class="px-4 py-2 rounded-xl border-2 border-[#555] bg-[#0d1429cc] w-full lg:w-64" />
+                    <button type="button" class="bg-white rounded-lg px-8 py-2 text-[#0d1429cc] font-bold w-full lg:w-auto"
+                        onclick="search()">Search</button>
+                </div>
+            </div>
+
+            <div id="right" class="w-full lg:w-1/2 flex justify-center lg:pt-16 z-50"></div>
+        </div>
+    </div>
+
+    <script>
+        async function search() {
+            let movie = document.getElementById("movieName").value.trim();
+            if (movie === "") {
+                alert("Please Enter a Movie Name!");
+                return;
+            }
+
+            const apiKey = "e09b3394";
+            const url = `https://www.omdbapi.com/?t=${encodeURIComponent(movie)}&apikey=${apiKey}`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.Response === "True") {
+                    const rightDiv = document.getElementById("right");
+
+                    localStorage.setItem('selectedMovie', JSON.stringify(data));
+
+                    rightDiv.innerHTML = `
+                    <a onclick="goToDetail()">
+                        <div class="rounded-xl max-w-md p-6 text-white movie-div cursor-pointer hover:shadow-2xl">
+                            <img src="${data.Poster !== 'N/A' ? data.Poster : 'https://via.placeholder.com/300x450?text=No+Image'}"
+                                 alt="Movie Poster" 
+                                 class="w-full h-[300px] lg:h-[400px] rounded-md mb-4 object-contain">
+                            <h4 class="text-[18px] font-extrabold mb-2 uppercase movie-title pl-3">${data.Title}</h4>
+                            <div class="detail flex items-center space-x-4 font-bold pl-3">
+                                <p class="bg-[#ccc] text-[#03060dcc] rounded-md px-3 py-1">${data.Year}</p>
+                                <p class="border-l-2 pl-4 border-[#ccc]">${data.Genre}</p>
+                            </div>
+                        </div>
+                    </a>
+                    `;
+                } else {
+                    alert("Movie not found!");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Something went wrong. Please try again later.");
+            }
+        }
+
+        function goToDetail() {
+            window.location.href = "detail.html";
+        }
+    </script>
+</body>
+
+</html>
